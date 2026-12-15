@@ -1,8 +1,8 @@
-# 🩺 Quick Heal | Autonomous AI Medical Triage System
+# 🩺 Asclepio | Autonomous AI Medical Triage System
 
 <div align="center">
   <!-- 📸 INSERT HERO SCREENSHOT HERE: A wide, high-res shot of the desktop dashboard showing the 3D body mapper or the Glassmorphism UI -->
-  <img src="extra\Screenshot 2026-07-02 175040.png" alt="Quick Heal Dashboard" width="100%">
+  <img src="extra/Screenshot 2026-12-15 145515.png" alt="Asclepio Dashboard" width="100%">
 </div>
 
 ![Build Status](https://img.shields.io/badge/Status-Production_Ready-success?style=for-the-badge)
@@ -12,25 +12,25 @@
 
 ### 🌐 Live Application
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Experience_Heal_Bridge-0ea5e9?style=for-the-badge&logo=vercel)](https://healbridge-seven.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Experience_Asclepio-0ea5e9?style=for-the-badge&logo=vercel)](https://asclepio-ai.vercel.app/)
 
-**Access the platform here:** [https://healbridge-seven.vercel.app/](https://healbridge-seven.vercel.app/)
+**Access the platform here:** [https://asclepio-ai.vercel.app/](https://asclepio-ai.vercel.app/)
 
 ---
 
-**Quick Heal** is an institutional-grade, autonomous medical triage pipeline engineered to completely eliminate initial assessment wait times. Built with strict clinical guardrails and a zero-persistence privacy architecture, it utilizes a proprietary **Dual-Engine Triage System**. By mathematically anchoring a Generative AI (Llama-3) to a deterministic probability classifier (Naive Bayes), the system safely processes multimodal symptoms, calculates exact disease probabilities, and dynamically routes critical patients to nearby emergency facilities.
+**Asclepio** is an institutional-grade, autonomous medical triage pipeline engineered to completely eliminate initial assessment wait times. Built with strict clinical guardrails and a zero-persistence privacy architecture, it utilizes a proprietary **Dual-Engine Triage System**. By mathematically anchoring a Generative AI (Llama-3) to a deterministic probability classifier (Naive Bayes), the system safely processes multimodal symptoms, calculates exact disease probabilities, and dynamically routes critical patients to nearby emergency facilities.
 
 <div align="center">
   <!-- 📸 INSERT HERO SCREENSHOT HERE: A wide, high-res shot of the desktop dashboard showing the 3D body mapper or the Glassmorphism UI -->
-  <img src="extra\Screenshot 2026-07-02 185328.png" alt="Triage Assistant" width="100%">
-  <img src="extra\Screenshot 2026-07-02 185646.png" alt="Verified Diagnosis Report" width="100%">
+  <img src="extra/Screenshot 2026-12-15 145715.png" alt="Triage Assistant" width="100%">
+  <img src="extra/Screenshot 2026-12-15 145818.png" alt="Verified Diagnosis Report" width="100%">
 </div>
 
 ---
 
 ## 🧠 The "Tri-Model" Machine Learning Stack
 
-Large Language Models (LLMs) are inherently generative, making them dangerous for raw medical diagnosis due to hallucinations. Quick Heal neutralizes this risk by compartmentalizing the inference pipeline across three distinct engines.
+Large Language Models (LLMs) are inherently generative, making them dangerous for raw medical diagnosis due to hallucinations. Asclepio neutralizes this risk by compartmentalizing the inference pipeline across three distinct engines.
 
 ### 1. Multimodal Vision Engine (Data Extraction)
 
@@ -56,11 +56,11 @@ Running on ultra-low latency Groq LPUs, Meta's Llama-3 acts as the clinical synt
 
 <div align="center">
   <!-- 📸 INSERT SCREENSHOT HERE: Show the 3D Three.js body mapper modal -->
-  <img src="extra\Screenshot 2026-07-02 175701.png" alt="3D Symptom Mapper" width="48%">
+  <img src="extra/Screenshot 2026-12-15 145849.png" alt="3D Symptom Mapper" width="48%">
   <!-- 📸 INSERT SCREENSHOT HERE: Show the PDF Report generation -->
-  <img src="extra\Screenshot 2026-07-02 175955.png" alt="Clinical PDF Report" width="40%">
+  <img src="extra/Screenshot 2026-12-15 145836.png" alt="Clinical PDF Report" width="40%">
   <!-- 📸 INSERT SCREENSHOT HERE: Show the Map/GPS Hospital routing -->
-  <img src="extra\Screenshot 2026-07-02 180213.png" alt="GPS Routing" width="80%">
+  <img src="extra/Screenshot 2026-12-15 145547.png" alt="GPS Routing" width="80%">
   
 </div>
 
@@ -75,7 +75,7 @@ The following diagrams illustrate the deep integration between the stateless fro
 ```mermaid
 graph TD
     %% User Inputs
-    User((Patient)) -->|Dictation / Text| UI[Quick Heal UI]
+    User((Patient)) -->|Dictation / Text| UI[Asclepio UI]
     User -->|Live Camera / Docs| UI
     User -->|Interactive 3D| UI
 
@@ -118,18 +118,18 @@ This sequence demonstrates the "Quality Gate" and "Interceptor" logic, ensuring 
 sequenceDiagram
     participant P as Patient
     participant F as Frontend (State)
-    participant B as Backend (FastAPI)
+    participant B as Backend (Gradio + FastAPI)
     participant M as ML Models (Math + LLM)
 
     P->>F: Provide Demographics & Symptoms
-    F->>B: POST /api/chat (Stream)
+    F->>B: POST /gradio_api/call/chat (SSE Stream)
     B->>M: Entity Extraction (Llama-3)
     M-->>F: Stream dialogue & JSON metadata
 
     Note over P,F: Interceptor evaluates symptom depth.<br/>Locks UI when threshold is met.
 
     P->>F: Clicks "Predict Diagnosis"
-    F->>B: POST /api/triage (Payload: Full Transcript)
+    F->>B: POST /gradio_api/call/triage (Payload: Full Transcript)
     B->>M: 1. Vectorize text<br/>2. Calculate Naive Bayes probabilities
     M-->>B: Top 3 Statistical Diseases
     B->>M: 3. Inject Math output into Groq System Prompt
@@ -142,7 +142,7 @@ sequenceDiagram
     end
 
     P->>F: Ask Follow-up Question
-    F->>B: POST /api/followup
+    F->>B: POST /gradio_api/call/followup
     Note over B,M: SYSTEM COMMAND INJECTED: Halt triage.<br/>Provide treatment strictly for diagnosed condition.
     B-->>F: Stream treatment / home-care advice
 ```
@@ -193,29 +193,32 @@ graph LR
 The repository is cleanly decoupled into a high-performance edge frontend and a serverless heavy-compute backend.
 
 ```text
-📦 Heal-Bridge
+📦 Quick-Heal
 ├── 📂 frontend                           # Hosted via Vercel Edge Networks
 │   ├── 📄 index.html                     # Main markup, Glassmorphism UI, hidden PDF print templates.
 │   ├── 📄 style.css                      # Advanced UI/UX styling. Contains critical 'dvh' calculations
 │   │                                     # to perfectly handle mobile virtual keyboards without DOM jumping.
-│   └── 📄 script.js                      # The Master Controller. Handles marked.js streaming, Three.js
+│   └── 📄 script.js                      # The Master Controller. Handles Gradio SSE streaming, Three.js
 │                                         # raycasting, Web Speech API STT/TTS, and Haversine math.
 │
-├── 📂 backend                            # Hosted via Hugging Face Spaces (Serverless)
-│   ├── 📄 main.py                        # The Orchestrator: FastAPI routes (/api/chat, /api/triage),
-│   │                                     # Llama-3 (Groq) logic, heuristic logic gates, and API integrations.
-│   ├── 📄 requirements.txt               # Dependencies (FastAPI, scikit-learn, joblib, groq, pandas, etc.)
+├── 📂 backend                            # Hosted via Hugging Face Spaces (Gradio API)
+│   ├── 📄 main.py                        # Core inference & clinical logic (chat, triage, translate,
+│   │                                     # hospitals, analyze-document, followup) and Groq/Gemini calls.
+│   ├── 📄 requirements.txt               # Backend dependencies (FastAPI, Gradio, scikit-learn, joblib, groq, etc.)
 │   ├── 📄 clinical_keywords.json         # LLM-generated medical keyword dictionary for symptom mapping.
 │   ├── 📄 master_feature_columns.json    # The immutable blueprint defining the 959-column sparse matrix.
 │   ├── 📄 release_evidences.json         # Raw clinical symptom data dictionary for reference parsing.
 │   ├── 📄 disease_label_encoder.joblib   # Serialized LabelEncoder mapping ML integer predictions back to disease names.
 │   └── 📄 heal_bridge_bnb_model.joblib   # The Champion Model: Bernoulli Naive Bayes.
 │
-├── 📂 data_engineering                   # Jupyter Notebooks and processing scripts
+├── 📂 data engineering                   # Jupyter Notebooks and processing scripts
 │   ├── 📄 data_pre1.ipynb                # Feature extraction and matrix dimension shaping.
 │   ├── 📄 build_categories.py            # LLM-automated categorization script.
 │   └── 📄 build_dict.py                  # Dictionary builder mapping raw evidence to clinical keywords.
 │
+├── 📄 app.py                             # Gradio Space entrypoint exposing backend routes at /gradio_api/call/*
+├── 📄 Dockerfile                         # Optional container config for Docker-based hosts
+├── 📄 .vercelignore                      # Excludes backend, models, and data folders from Vercel deployments
 └── 📄 README.md                          # Project Documentation
 ```
 
@@ -226,8 +229,8 @@ The repository is cleanly decoupled into a high-performance edge frontend and a 
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/ankit1831/Heal-Bridge.git](https://github.com/ankit1831/Heal-Bridge.git)
-cd Heal-Bridge
+git clone https://github.com/Swayam-Burde/Quick-Heal.git
+cd Quick-Heal
 ```
 
 ### 2. Frontend Setup
@@ -280,14 +283,14 @@ The `.env` file is read by Docker at runtime and is not copied into the image. K
 
 ### 5. Deploy the Backend to Hugging Face Spaces
 
-Create a new Space with the **Docker** SDK. The backend-only Space files and required metadata are documented in [backend/README.md](backend/README.md). Copy the contents of `backend/` to the root of the Space repository, then push them to the Space. Add `GROQ_API_KEY`, `GEMINI_API_KEY`, and `HF_API_TOKEN` under the Space's **Settings → Variables and secrets**.
+Create a new Space with the **Gradio** SDK. Upload [app.py](app.py), [backend/requirements.txt](backend/requirements.txt) (renamed to `requirements.txt` in the Space root), and the `backend/` folder to the Space repository. Add `GROQ_API_KEY`, `GEMINI_API_KEY`, and `HF_API_TOKEN` under the Space's **Settings → Variables and secrets**.
 
-The Space exposes port `7860`. Its `/` endpoint is only a basic health check and does not confirm AI-provider connectivity or successful triage.
+`app.py` launches Gradio with `ssr_mode=False`, registers a `@spaces.GPU` health endpoint for ZeroGPU compatibility, and exposes all backend routes under `/gradio_api/call/<endpoint>`. Update `BACKEND_URL` in `frontend/script.js` to your Space URL (e.g., `https://swayam25-asclepio.hf.space`).
 
 ---
 
 ## 👨‍💻 Author
 
-**Ankit Sharma**  
+**Swayam Burde**  
 _Computer Science & Engineering | Specializing in Machine Learning & AI Systems_  
-[LinkedIn](https://linkedin.com/in/sharma-ankit-) | [GitHub](https://github.com/ankit1831) | [Portfolio](https://ankit-sharma-sigma.vercel.app/)
+[LinkedIn](https://www.linkedin.com/in/swayam-burde) | [GitHub](https://github.com/Swayam-Burde)
