@@ -89,7 +89,7 @@ graph TD
     %% Backend ML Subsystem
     subgraph Hugging Face Serverless Backend
         Encoder --> Vision[Multimodal Vision Extract]
-        Voice --> Router[FastAPI Router]
+        Voice --> Router[Gradio API Router]
         Map --> Router
         Vision --> Router
 
@@ -193,7 +193,7 @@ graph LR
 The repository is cleanly decoupled into a high-performance edge frontend and a serverless heavy-compute backend.
 
 ```text
-📦 Quick-Heal
+📦 Asclepio
 ├── 📂 frontend                           # Hosted via Vercel Edge Networks
 │   ├── 📄 index.html                     # Main markup, Glassmorphism UI, hidden PDF print templates.
 │   ├── 📄 style.css                      # Advanced UI/UX styling. Contains critical 'dvh' calculations
@@ -247,36 +247,39 @@ python -m http.server 8000
 
 - Access the local UI at `http://localhost:8000`.
 
-### 3. Backend Setup
+### 3. Backend Setup (Gradio API)
 
-- Ensure you have Python 3.10+ installed.
+- Ensure you have Python 3.12+ installed.
 
 ```bash
-cd backend
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
-- Create a `.env` file in the backend directory and configure your API keys:
+- Create a `.env` file in the project root and configure your API keys:
 
 ```env
 GROQ_API_KEY=your_groq_key_here
+GEMINI_API_KEY=your_gemini_key_here
+HF_API_TOKEN=your_hf_token_here
 ```
 
-- Start the FastAPI server:
+- Start the Gradio backend server from the project root:
 
 ```bash
-uvicorn main:app --reload --port 5000
+python app.py
 ```
 
-### 4. Run the Backend with Docker
+The backend will launch on `http://localhost:7860` and expose all endpoints under `/gradio_api/call/<endpoint>`.
+
+### 4. Run the Backend with Docker (Optional)
 
 From the project root, build and run the backend container on port `7860`:
 
 ```bash
-docker build -t heal-backend .
-docker run --rm -p 7860:7860 --env-file .env heal-backend
+docker build -t asclepio-backend .
+docker run --rm -p 7860:7860 --env-file .env asclepio-backend
 ```
 
 The `.env` file is read by Docker at runtime and is not copied into the image. Keep it private; for a deployed Space, configure API keys as Space secrets instead.
