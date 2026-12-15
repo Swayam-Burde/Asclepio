@@ -28,7 +28,7 @@ import requests
 load_dotenv()
 client = Groq()
 
-GROQ_MODELS_70B = ["openai/gpt-oss-120b", "gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+GROQ_MODELS_70B = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 
 def call_groq_with_fallback(messages, temperature=0.0, response_format=None, stream=False):
     for model_name in GROQ_MODELS_70B:
@@ -472,6 +472,14 @@ def get_hospitals(lat: float, lon: float):
     except Exception as e:
         return {"error": str(e)}
 
+GEMINI_VISION_MODELS = [
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+]
+
 @app.post("/api/analyze-document")
 async def analyze_document(payload: DocumentPayload):
     try:
@@ -497,7 +505,7 @@ async def analyze_document(payload: DocumentPayload):
             """
             
             # Use the fallback array to bypass 503 server overloads
-            models_to_try = ['gemini-3.8-flash','gemini-2.5-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite']
+            models_to_try = GEMINI_VISION_MODELS
             cmo_reply = None
             
             for model_name in models_to_try:
@@ -547,13 +555,7 @@ async def analyze_document(payload: DocumentPayload):
         SEX: [Sex or UNKNOWN]
         """
 
-        models_to_try = [
-            'gemini-3.8-flash',
-            'gemini-2.5-flash',       
-            'gemini-3.1-flash-lite',  
-            'gemini-3.5-flash',       
-            'gemini-2.5-flash-lite'   
-        ]
+        models_to_try = GEMINI_VISION_MODELS
         
         extracted_text = None
         
@@ -690,7 +692,7 @@ def run_followup(req: FollowUpRequest):
 # 7. PURE API HEALTH CHECK (Updated for Split-Stack)
 @app.get("/")
 def read_root():
-    return {"status": "Quick Heal Engine is Live and Operational"}
+    return {"status": "Asclepio Engine is Live and Operational"}
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8000)
