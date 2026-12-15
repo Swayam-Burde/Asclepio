@@ -102,8 +102,8 @@ def health_endpoint(_payload: dict = None):
     return backend.read_root()
 
 
-with gr.Blocks(title="Heal Bridge Backend API") as demo:
-    gr.Markdown("# Heal Bridge Backend API\nGradio API server is running and ready for requests.")
+with gr.Blocks(title="Asclepio Backend API") as demo:
+    gr.Markdown("# Asclepio Backend API\nGradio API server is running and ready for requests.")
 
     # Hidden API wiring so each backend route is exposed cleanly at /gradio_api/call/<name>
     with gr.Group(visible=False):
