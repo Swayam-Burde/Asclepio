@@ -229,8 +229,8 @@ The repository is cleanly decoupled into a high-performance edge frontend and a 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Swayam-Burde/Quick-Heal.git
-cd Quick-Heal
+git clone https://github.com/Swayam-Burde/Asclepio.git
+cd Asclepio
 ```
 
 ### 2. Frontend Setup
